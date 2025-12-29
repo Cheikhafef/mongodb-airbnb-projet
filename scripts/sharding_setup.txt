@@ -1,0 +1,65 @@
+############################################
+# MongoDB Sharding Setup
+############################################
+
+# 1. Démarrage des config servers
+mongod --configsvr --replSet cfgRS --port 27030 --dbpath C:\data\cfg1 --bind_ip localhost
+mongod --configsvr --replSet cfgRS --port 27031 --dbpath C:\data\cfg2 --bind_ip localhost
+mongod --configsvr --replSet cfgRS --port 27032 --dbpath C:\data\cfg3 --bind_ip localhost
+
+
+# 2. Initialisation du Replica Set des config servers
+mongo --port 27030
+
+rs.initiate({
+  _id: "cfgRS",
+  configsvr: true,
+  members: [
+    { _id: 0, host: "localhost:27030" },
+    { _id: 1, host: "localhost:27031" },
+    { _id: 2, host: "localhost:27032" }
+  ]
+})
+
+
+# 3. Démarrage des shards
+mongod --shardsvr --replSet shardParis --port 27021 --dbpath C:\data\shardParis --bind_ip localhost
+mongod --shardsvr --replSet shardLyon --port 27022 --dbpath C:\data\shardLyon --bind_ip localhost
+
+
+# 4. Initialisation des shards
+mongo --port 27021
+rs.initiate({ _id: "shardParis", members: [{ _id: 0, host: "localhost:27021" }] })
+
+mongo --port 27022
+rs.initiate({ _id: "shardLyon", members: [{ _id: 0, host: "localhost:27022" }] })
+
+
+# 5. Démarrage du mongos
+mongos --configdb cfgRS/localhost:27030,localhost:27031,localhost:27032 --port 27020 --bind_ip localhost
+
+
+# 6. Connexion au cluster
+mongo --port 27020
+
+
+# 7. Ajout des shards au cluster
+sh.addShard("shardParis/localhost:27021")
+sh.addShard("shardLyon/localhost:27022")
+
+
+# 8. Activation du sharding
+sh.enableSharding("airbnb_paris")
+
+
+# 9. Création de l’index shard key
+db.listings.createIndex({ city: 1 })
+
+
+# 10. Sharding de la collection
+sh.shardCollection("airbnb_paris.listings", { city: 1 })
+
+
+# 11. Vérification
+sh.status()
+db.listings.getShardDistribution()

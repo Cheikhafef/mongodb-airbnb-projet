@@ -1,0 +1,27 @@
+C:\Program Files\MongoDB\Server\4.4\bin>mongo --port 27020
+MongoDB shell version v4.4.30
+connecting to: mongodb://127.0.0.1:27020/?compressors=disabled&gssapiServiceName=mongodb
+Implicit session: session { "id" : UUID("97bea1bc-811d-41e4-b89e-cd99e8f882e7") }
+MongoDB server version: 4.4.30
+---
+The server generated these startup warnings when booting:
+        2025-12-29T09:18:23.306+01:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+---
+MongoDB Enterprise mongos> use airbnb_paris
+switched to db airbnb_paris
+MongoDB Enterprise mongos> db.listings.getShardDistribution()
+
+Shard shardLyon at shardLyon/localhost:27022
+ data : 33.23MiB docs : 9973 chunks : 2
+ estimated data per chunk : 16.61MiB
+ estimated docs per chunk : 4986
+
+Shard shardParis at shardParis/localhost:27021
+ data : 327.42MiB docs : 95885 chunks : 1
+ estimated data per chunk : 327.42MiB
+ estimated docs per chunk : 95885
+
+Totals
+ data : 360.66MiB docs : 105858 chunks : 3
+ Shard shardLyon contains 9.21% data, 9.42% docs in cluster, avg obj size on shard : 3KiB
+ Shard shardParis contains 90.78% data, 90.57% docs in cluster, avg obj size on shard : 3KiB

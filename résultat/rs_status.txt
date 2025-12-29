@@ -1,0 +1,158 @@
+
+C:\Program Files\MongoDB\Server\4.4\bin>mongo --port 270217
+MongoDB Enterprise rs0:PRIMARY> rs.status()
+{
+        "set" : "rs0",
+        "date" : ISODate("2025-12-29T14:36:40.524Z"),
+        "myState" : 1,
+        "term" : NumberLong(12),
+        "syncSourceHost" : "",
+        "syncSourceId" : -1,
+        "heartbeatIntervalMillis" : NumberLong(2000),
+        "majorityVoteCount" : 2,
+        "writeMajorityCount" : 2,
+        "votingMembersCount" : 3,
+        "writableVotingMembersCount" : 2,
+        "optimes" : {
+                "lastCommittedOpTime" : {
+                        "ts" : Timestamp(1767018996, 1),
+                        "t" : NumberLong(12)
+                },
+                "lastCommittedWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                "readConcernMajorityOpTime" : {
+                        "ts" : Timestamp(1767018996, 1),
+                        "t" : NumberLong(12)
+                },
+                "readConcernMajorityWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                "appliedOpTime" : {
+                        "ts" : Timestamp(1767018996, 1),
+                        "t" : NumberLong(12)
+                },
+                "durableOpTime" : {
+                        "ts" : Timestamp(1767018996, 1),
+                        "t" : NumberLong(12)
+                },
+                "lastAppliedWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                "lastDurableWallTime" : ISODate("2025-12-29T14:36:36.732Z")
+        },
+        "lastStableRecoveryTimestamp" : Timestamp(1767018956, 1),
+        "electionCandidateMetrics" : {
+                "lastElectionReason" : "electionTimeout",
+                "lastElectionDate" : ISODate("2025-12-29T13:22:53.203Z"),
+                "electionTerm" : NumberLong(12),
+                "lastCommittedOpTimeAtElection" : {
+                        "ts" : Timestamp(1767004653, 1),
+                        "t" : NumberLong(11)
+                },
+                "lastSeenOpTimeAtElection" : {
+                        "ts" : Timestamp(1767004653, 1),
+                        "t" : NumberLong(11)
+                },
+                "numVotesNeeded" : 2,
+                "priorityAtElection" : 1,
+                "electionTimeoutMillis" : NumberLong(10000),
+                "priorPrimaryMemberId" : 1,
+                "numCatchUpOps" : NumberLong(0),
+                "newTermStartDate" : ISODate("2025-12-29T13:22:54.986Z"),
+                "wMajorityWriteAvailabilityDate" : ISODate("2025-12-29T13:22:56.880Z")
+        },
+        "electionParticipantMetrics" : {
+                "votedForCandidate" : true,
+                "electionTerm" : NumberLong(11),
+                "lastVoteDate" : ISODate("2025-12-29T08:07:07.907Z"),
+                "electionCandidateMemberId" : 1,
+                "voteReason" : "",
+                "lastAppliedOpTimeAtElection" : {
+                        "ts" : Timestamp(1766964717, 2),
+                        "t" : NumberLong(10)
+                },
+                "maxAppliedOpTimeInSet" : {
+                        "ts" : Timestamp(1766964717, 2),
+                        "t" : NumberLong(10)
+                },
+                "priorityAtElection" : 1
+        },
+        "members" : [
+                {
+                        "_id" : 0,
+                        "name" : "localhost:27017",
+                        "health" : 1,
+                        "state" : 1,
+                        "stateStr" : "PRIMARY",
+                        "uptime" : 23404,
+                        "optime" : {
+                                "ts" : Timestamp(1767018996, 1),
+                                "t" : NumberLong(12)
+                        },
+                        "optimeDate" : ISODate("2025-12-29T14:36:36Z"),
+                        "lastAppliedWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                        "lastDurableWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                        "syncSourceHost" : "",
+                        "syncSourceId" : -1,
+                        "infoMessage" : "",
+                        "electionTime" : Timestamp(1767014574, 1),
+                        "electionDate" : ISODate("2025-12-29T13:22:54Z"),
+                        "configVersion" : 1,
+                        "configTerm" : 12,
+                        "self" : true,
+                        "lastHeartbeatMessage" : ""
+                },
+                {
+                        "_id" : 1,
+                        "name" : "localhost:27018",
+                        "health" : 1,
+                        "state" : 2,
+                        "stateStr" : "SECONDARY",
+                        "uptime" : 23380,
+                        "optime" : {
+                                "ts" : Timestamp(1767018996, 1),
+                                "t" : NumberLong(12)
+                        },
+                        "optimeDurable" : {
+                                "ts" : Timestamp(1767018996, 1),
+                                "t" : NumberLong(12)
+                        },
+                        "optimeDate" : ISODate("2025-12-29T14:36:36Z"),
+                        "optimeDurableDate" : ISODate("2025-12-29T14:36:36Z"),
+                        "lastAppliedWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                        "lastDurableWallTime" : ISODate("2025-12-29T14:36:36.732Z"),
+                        "lastHeartbeat" : ISODate("2025-12-29T14:36:39.808Z"),
+                        "lastHeartbeatRecv" : ISODate("2025-12-29T14:36:39.448Z"),
+                        "pingMs" : NumberLong(0),
+                        "lastHeartbeatMessage" : "",
+                        "syncSourceHost" : "localhost:27017",
+                        "syncSourceId" : 0,
+                        "infoMessage" : "",
+                        "configVersion" : 1,
+                        "configTerm" : 12
+                },
+                {
+                        "_id" : 2,
+                        "name" : "localhost:27019",
+                        "health" : 1,
+                        "state" : 7,
+                        "stateStr" : "ARBITER",
+                        "uptime" : 23364,
+                        "lastHeartbeat" : ISODate("2025-12-29T14:36:39.809Z"),
+                        "lastHeartbeatRecv" : ISODate("2025-12-29T14:36:40.107Z"),
+                        "pingMs" : NumberLong(0),
+                        "lastHeartbeatMessage" : "",
+                        "syncSourceHost" : "",
+                        "syncSourceId" : -1,
+                        "infoMessage" : "",
+                        "configVersion" : 1,
+                        "configTerm" : 12
+                }
+        ],
+        "ok" : 1,
+        "$clusterTime" : {
+                "clusterTime" : Timestamp(1767018996, 1),
+                "signature" : {
+                        "hash" : BinData(0,"AAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+                        "keyId" : NumberLong(0)
+                }
+        },
+        "operationTime" : Timestamp(1767018996, 1)
+}
+
+
